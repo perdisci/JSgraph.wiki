@@ -34,5 +34,24 @@ These instructions have been tested on Ubuntu 14.04.3 LTS
 
   `python DrawGraphFromLog.py LOG_FILE IS_SHORTEN_URL > OTPUT_DOT_FILE`
 
+    `LOG_FILE`: audit log file, e.g. `~/jscapsule_logs/5_11_2017__22_40_58_0x1aa01ea29800/log.txt`
+
+    `IS_SHORTEN_URL`: Shorten long URLs for better visualization or not. 1: shorten, 0: not shorten.
+
+    `OTPUT_DOT_FILE`: the name of output .dot file for the whole audit log.
+
 * Use script `FilterSubGraph.py` to do backward/forward tracking
+  
   `python FilterSubGraph.py OTPUT_DOT_FILE NODE_ID_LIST DIRECTION HIGHLIGT_NODE_ID_LIST> TRACKING_DOT_FILE`
+  
+  `OTPUT_DOT_FILE`: the name of output .dot file for the whole audit log.
+  
+  `NODE_ID_LIST`: one/a list of suspected Node_id/Node_ids from `OTPUT_DOT_FILE` that you want to be the pivot points, separated by comma. e.g. Node_31,Node_33
+  
+  `DIRECTION`: A: backward tracking; D: forward tracking; B: both direction.
+  
+  `HIGHLIGT_NODE_ID_LIST`: one/a list of Node_id/Node_ids from `OTPUT_DOT_FILE` that you want to be highlighted.
+
+* Could use Graphviz `dot` script or other Graphviz tools for the visualization of the DOT files
+  
+  `dot -v  -T eps TRACKING_DOT_FILE -o OUTPUT_EPS_FILE`
