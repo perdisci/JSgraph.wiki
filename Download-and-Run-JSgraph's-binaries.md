@@ -8,6 +8,8 @@
 
 These instructions have been tested on Ubuntu 14.04.3 LTS
 
+* Enable [Sandbox](https://chromium.googlesource.com/chromium/src/+/master/docs/linux_suid_sandbox_development.md)
+
 * Start Chromium as follows:
 
   `./chrome --remote-debugging-port=54321 "URL-TO-VISIT"`
